@@ -52,10 +52,13 @@ export function SetupForm({ setup, errors, loading, onChange, onSubmit }: SetupF
   };
 
   return (
-    <section className="glass rounded-3xl p-5 sm:p-6">
-      <div className="mb-6">
-        <p className="text-sm uppercase tracking-[0.2em] text-pulse/75">Setup</p>
-        <h2 className="mt-2 font-display text-2xl font-semibold text-white">Build the room</h2>
+    <section className="card animate-riseIn rounded-2xl p-5 sm:p-7">
+      <div className="mb-7 border-b border-hairline pb-5">
+        <p className="label">Step one</p>
+        <h2 className="mt-2 font-display text-3xl font-semibold text-ink">Set the scene</h2>
+        <p className="mt-2 text-sm leading-6 text-ink-soft">
+          The more honest the detail, the more the room pushes back like the real thing.
+        </p>
       </div>
 
       <div className="space-y-5">
@@ -112,17 +115,20 @@ export function SetupForm({ setup, errors, loading, onChange, onSubmit }: SetupF
         </div>
       </div>
 
-      <div className="mt-6">
-        <p className="mb-3 text-sm text-mist/58">Try a scenario</p>
+      <div className="mt-7 border-t border-hairline pt-5">
+        <p className="label mb-3">Or borrow a scene</p>
         <div className="grid gap-2">
           {scenarios.map((scenario) => (
             <button
               key={scenario.label}
               type="button"
-              className="focus-ring rounded-2xl border border-white/10 bg-white/[0.055] px-4 py-3 text-left text-sm text-mist/80 transition hover:-translate-y-0.5 hover:border-pulse/35 hover:bg-pulse/10"
+              className="focus-ring group flex items-center justify-between gap-3 rounded-lg border border-hairline bg-paper/60 px-4 py-3 text-left text-sm text-ink transition hover:border-slate hover:bg-raised"
               onClick={() => onChange(scenario.setup)}
             >
-              {scenario.label}
+              <span className="font-medium">{scenario.label}</span>
+              <span className="font-mono text-ink-faint transition group-hover:translate-x-0.5 group-hover:text-slate" aria-hidden>
+                &rarr;
+              </span>
             </button>
           ))}
         </div>
@@ -130,11 +136,11 @@ export function SetupForm({ setup, errors, loading, onChange, onSubmit }: SetupF
 
       <button
         type="button"
-        className="focus-ring mt-6 w-full rounded-2xl bg-gradient-to-r from-violet to-pulse px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-55"
+        className="focus-ring btn-primary mt-7 w-full rounded-xl px-5 py-3.5 font-semibold disabled:cursor-not-allowed disabled:opacity-55"
         disabled={loading}
         onClick={onSubmit}
       >
-        {loading ? "Creating persona..." : "Start Rehearsal"}
+        {loading ? "Casting the listener…" : "Begin the rehearsal"}
       </button>
     </section>
   );
@@ -151,9 +157,9 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-medium text-mist/78">{label}</span>
+      <span className="mb-2 block text-sm font-medium text-ink">{label}</span>
       {children}
-      {error ? <span className="mt-2 block text-sm text-rose-300">{error}</span> : null}
+      {error ? <span className="mt-2 block text-sm font-medium text-clay">{error}</span> : null}
     </label>
   );
 }

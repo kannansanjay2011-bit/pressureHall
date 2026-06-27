@@ -4,51 +4,56 @@ type HeroSectionProps = {
 
 export function HeroSection({ onEnter }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] px-6 py-8 shadow-glass sm:px-10 lg:px-12">
-      <div className="absolute right-8 top-8 hidden h-28 w-28 rounded-full border border-pulse/30 bg-pulse/10 blur-2xl lg:block" />
-      <div className="relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-        <div className="max-w-3xl animate-fadeUp">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/8 px-3 py-1 text-sm text-mist/75">
-            <span className="h-2 w-2 rounded-full bg-signal shadow-[0_0_18px_rgba(217,249,157,0.75)]" />
-            AI-native rehearsal room
-          </div>
-          <h1 className="font-display text-5xl font-semibold leading-[0.98] text-white sm:text-6xl lg:text-7xl">
-            PressureRoom AI
+    <section className="card animate-riseIn relative overflow-hidden rounded-2xl px-6 py-9 sm:px-10 sm:py-11 lg:px-14">
+      <div className="relative grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div className="max-w-2xl">
+          <p className="label mb-6 flex items-center gap-3">
+            <span className="inline-block h-px w-8 bg-clay" aria-hidden />
+            A studio for hard conversations
+          </p>
+
+          <h1 className="font-display text-5xl font-semibold leading-[0.95] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+            Pressure
+            <span className="italic font-normal text-slate">Room</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-xl text-mist/86">
-            Practice the conversation before it matters.
+          <div className="rule-mark mt-4 w-24" aria-hidden />
+
+          <p className="mt-6 max-w-xl font-display text-xl italic leading-snug text-ink-soft sm:text-2xl">
+            Rehearse the conversation before it&rsquo;s the one that counts.
           </p>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-mist/68 sm:text-lg">
-            Create an AI version of the person you need to face - a teacher, investor,
-            boss, parent, customer, or management team - and rehearse until your message
-            is sharp.
+
+          <p className="mt-5 max-w-xl text-base leading-7 text-ink-soft">
+            Name the person you have to face &mdash; a teacher, an investor, a parent, a CFO.
+            Set your goal and the tone you want to hold. An AI plays them back to you,
+            pushing the way they would, so you can find your footing in private.
           </p>
+
           <button
-            className="focus-ring mt-7 rounded-full bg-gradient-to-r from-violet to-pulse px-6 py-3 font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:shadow-[0_0_46px_rgba(56,189,248,0.3)]"
+            className="focus-ring btn-primary mt-8 rounded-xl px-7 py-3.5 text-base font-semibold"
             onClick={onEnter}
           >
-            Enter the Room
+            Step into the room
           </button>
         </div>
 
-        <div className="glass animate-fadeUp rounded-3xl p-5 [animation-delay:120ms]">
-          <div className="mb-4 flex items-center justify-between text-sm text-mist/62">
-            <span>Live pressure preview</span>
-            <span className="rounded-full bg-violet/18 px-3 py-1 text-violet-100">Realistic mode</span>
+        <aside className="inset-panel rounded-xl p-6">
+          <div className="mb-5 flex items-center justify-between">
+            <span className="label">Today&rsquo;s scene</span>
+            <span className="chip rounded-full px-2.5 py-1">tough mode</span>
           </div>
-          <div className="space-y-3">
+          <dl className="space-y-px overflow-hidden rounded-lg border border-hairline">
             {[
-              ["Persona", "Skeptical decision maker"],
-              ["Pushback", "Concise, direct, useful"],
-              ["Goal", "Turn hesitation into a clear ask"]
+              ["The other person", "A skeptical decision-maker"],
+              ["Their pushback", "Direct, concise, hard to please"],
+              ["Your aim", "Turn hesitation into a clear yes"]
             ].map(([label, value]) => (
-              <div key={label} className="rounded-2xl border border-white/10 bg-ink/35 p-4">
-                <p className="text-xs uppercase tracking-[0.18em] text-pulse/80">{label}</p>
-                <p className="mt-1 text-sm font-medium text-mist">{value}</p>
+              <div key={label} className="bg-raised px-4 py-3.5">
+                <dt className="label text-ink-soft">{label}</dt>
+                <dd className="mt-1.5 text-[15px] font-medium text-ink">{value}</dd>
               </div>
             ))}
-          </div>
-        </div>
+          </dl>
+        </aside>
       </div>
     </section>
   );

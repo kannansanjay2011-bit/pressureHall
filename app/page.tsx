@@ -178,14 +178,15 @@ export default function Home() {
   };
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-8 px-4 py-5 sm:px-6 lg:px-8">
+    <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <HeroSection onEnter={jumpToApp} />
 
-      <div ref={appRef} className="grid gap-5">
+      <div ref={appRef} className="grid scroll-mt-6 gap-5">
         <ProgressSteps current={currentStep} />
 
         {statusText ? (
-          <div className="rounded-2xl border border-white/10 bg-white/[0.055] px-4 py-3 text-sm text-mist/75">
+          <div className="flex items-center gap-3 rounded-xl border border-hairline bg-raised px-4 py-3 text-sm text-ink-soft">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-slate" aria-hidden />
             {statusText}
           </div>
         ) : null}

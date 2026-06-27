@@ -9,34 +9,52 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#080A13",
-        midnight: "#101425",
-        violet: "#8B5CF6",
-        pulse: "#38BDF8",
-        signal: "#D9F99D",
-        mist: "#E6ECFF"
+        // A quiet practice studio — cool oat paper, exam-booklet ink,
+        // one composed slate-teal, and clay reserved strictly for "pressure".
+        paper: "#E7E3DA",
+        raised: "#F2EFE8",
+        ink: "#1B232B",
+        "ink-soft": "#48535E",
+        "ink-faint": "#7B8088",
+        hairline: "#CFC9BD",
+        "hairline-soft": "#DCD7CC",
+        slate: "#3C5A5C",
+        "slate-deep": "#2C4244",
+        clay: "#B4583E",
+        "clay-soft": "#C97A60",
+        sand: "#D8D2C6"
       },
       boxShadow: {
-        glass: "0 24px 80px rgba(0, 0, 0, 0.35)",
-        glow: "0 0 42px rgba(139, 92, 246, 0.28)"
+        card: "0 1px 0 rgba(27, 35, 43, 0.04), 0 18px 40px -28px rgba(27, 35, 43, 0.45)",
+        lift: "0 1px 0 rgba(27, 35, 43, 0.04), 0 26px 60px -30px rgba(27, 35, 43, 0.55)",
+        inset: "inset 0 1px 0 rgba(255, 255, 255, 0.5)"
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
-        display: ["var(--font-space)", "Space Grotesk", "system-ui", "sans-serif"]
+        sans: ["'IBM Plex Sans'", "system-ui", "sans-serif"],
+        display: ["'Fraunces'", "Georgia", "serif"],
+        mono: ["'IBM Plex Mono'", "ui-monospace", "monospace"]
+      },
+      letterSpacing: {
+        label: "0.22em"
       },
       keyframes: {
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(12px)" },
+        riseIn: {
+          "0%": { opacity: "0", transform: "translateY(10px)" },
           "100%": { opacity: "1", transform: "translateY(0)" }
         },
         breathe: {
-          "0%, 100%": { opacity: "0.55", transform: "scale(1)" },
-          "50%": { opacity: "0.85", transform: "scale(1.04)" }
+          "0%, 100%": { transform: "scaleY(0.86)", opacity: "0.65" },
+          "50%": { transform: "scaleY(1)", opacity: "1" }
+        },
+        ticker: {
+          "0%": { opacity: "0.25" },
+          "100%": { opacity: "1" }
         }
       },
       animation: {
-        fadeUp: "fadeUp 520ms ease-out both",
-        breathe: "breathe 7s ease-in-out infinite"
+        riseIn: "riseIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        breathe: "breathe 4.6s ease-in-out infinite",
+        ticker: "ticker 600ms ease-out both"
       }
     }
   },

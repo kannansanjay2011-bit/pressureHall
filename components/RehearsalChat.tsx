@@ -13,6 +13,8 @@ type RehearsalChatProps = {
   onFeedback: () => void;
 };
 
+const SPINE_SEGMENTS = 8;
+
 export function RehearsalChat({
   messages,
   input,
@@ -23,39 +25,72 @@ export function RehearsalChat({
   onSend,
   onFeedback
 }: RehearsalChatProps) {
+  const replies = messages.filter((message) => message.role === "user").length;
+  // The composure spine fills as the conversation deepens; the last reaches
+  // run "hot" (clay) — you are now well under pressure.
+  const lit = Math.min(SPINE_SEGMENTS, replies + 1);
+
   return (
-    <section className="glass flex min-h-[36rem] flex-col rounded-3xl p-4 sm:p-5">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1">
+    <section className="card animate-riseIn flex min-h-[36rem] flex-col rounded-2xl p-4 sm:p-6">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-hairline pb-5">
         <div>
-          <p className="text-sm uppercase tracking-[0.2em] text-pulse/75">Rehearsal</p>
-          <h2 className="mt-1 font-display text-2xl font-semibold text-white">Inside the room</h2>
+          <p className="label">Step two &middot; live</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold text-ink">In the room</h2>
         </div>
-        <span className="chip rounded-full px-3 py-1 text-xs">You are now inside the rehearsal.</span>
+        <p className="max-w-xs text-right text-xs leading-5 text-ink-soft">
+          Stay in character. Three replies in, you can ask for a review.
+        </p>
       </div>
 
-      <div className="flex-1 overflow-hidden rounded-3xl border border-white/10 bg-ink/38">
-        <div className="flex h-full max-h-[28rem] flex-col gap-4 overflow-y-auto p-4 sm:p-5">
-          {messages.length ? (
-            messages.map((message) => <MessageBubble key={message.id} message={message} />)
-          ) : (
-            <EmptyState
-              title="No rehearsal yet"
-              body="Fill the setup form and generate a persona to begin the first challenging question."
-            />
-          )}
-          {loading ? (
-            <div className="flex justify-start">
-              <div className="rounded-3xl rounded-bl-md border border-white/10 bg-white/[0.075] px-4 py-3 text-sm text-mist/60">
-                Persona is thinking...
+      <div className="flex flex-1 gap-4">
+        {/* Signature: the composure spine */}
+        <div className="hidden flex-col items-center gap-3 pt-2 sm:flex" aria-hidden>
+          <div className="spine flex-1">
+            {Array.from({ length: SPINE_SEGMENTS }).map((_, index) => {
+              const seg = SPINE_SEGMENTS - 1 - index; // top = latest
+              const isLit = seg < lit;
+              const isHot = isLit && seg >= SPINE_SEGMENTS - 2 && lit >= SPINE_SEGMENTS - 1;
+              return (
+                <span
+                  key={index}
+                  className={`spine-seg ${isLit ? "is-lit" : ""} ${isHot ? "is-hot" : ""}`}
+                />
+              );
+            })}
+          </div>
+          <span className="spine-breath" />
+          <span className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-ink-faint [writing-mode:vertical-rl]">
+            composure
+          </span>
+        </div>
+
+        <div className="inset-panel flex-1 overflow-hidden rounded-xl">
+          <div className="flex h-full max-h-[26rem] flex-col gap-5 overflow-y-auto p-4 sm:p-5">
+            {messages.length ? (
+              messages.map((message) => <MessageBubble key={message.id} message={message} />)
+            ) : (
+              <EmptyState
+                title="The room is quiet"
+                body="Generate a listener from the setup and they will open with the first hard question."
+              />
+            )}
+            {loading ? (
+              <div className="flex flex-col items-start gap-1.5">
+                <span className="label text-[0.62rem]">Them</span>
+                <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-hairline bg-raised px-4 py-3">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ink-faint" />
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ink-faint [animation-delay:160ms]" />
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ink-faint [animation-delay:320ms]" />
+                </div>
               </div>
-            </div>
-          ) : null}
+            ) : null}
+          </div>
         </div>
       </div>
 
-      {error ? <p className="mt-3 text-sm text-rose-300">{error}</p> : null}
+      {error ? <p className="mt-3 text-sm font-medium text-clay">{error}</p> : null}
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto_auto]">
+      <div className="mt-5 grid gap-3 sm:grid-cols-[1fr_auto_auto]">
         <textarea
           className="field min-h-14 resize-none"
           value={input}
@@ -66,12 +101,12 @@ export function RehearsalChat({
               onSend();
             }
           }}
-          placeholder="Type your reply..."
+          placeholder="Say it the way you mean to say it…"
           aria-label="Your rehearsal reply"
         />
         <button
           type="button"
-          className="focus-ring rounded-2xl bg-white/12 px-5 py-3 font-semibold text-white transition hover:bg-white/18 disabled:cursor-not-allowed disabled:opacity-50"
+          className="focus-ring btn-quiet rounded-xl px-5 py-3 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
           onClick={onSend}
           disabled={loading || !input.trim()}
         >
@@ -79,12 +114,13 @@ export function RehearsalChat({
         </button>
         <button
           type="button"
-          className="focus-ring rounded-2xl bg-gradient-to-r from-violet to-pulse px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45"
+          className="focus-ring btn-primary rounded-xl px-5 py-3 font-semibold disabled:cursor-not-allowed disabled:opacity-45"
           onClick={onFeedback}
           disabled={loading || !canGetFeedback}
           aria-label="Get rehearsal feedback"
+          title={canGetFeedback ? "Review your rehearsal" : "Reply at least three times first"}
         >
-          Get Feedback
+          Review
         </button>
       </div>
     </section>

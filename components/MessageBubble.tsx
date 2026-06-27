@@ -10,19 +10,20 @@ export function MessageBubble({ message }: MessageBubbleProps) {
 
   if (isSystem) {
     return (
-      <div className="mx-auto max-w-md rounded-full border border-white/10 bg-white/[0.055] px-4 py-2 text-center text-xs text-mist/60">
+      <div className="mx-auto max-w-md px-4 py-1 text-center font-mono text-[0.7rem] uppercase tracking-[0.18em] text-ink-faint">
         {message.content}
       </div>
     );
   }
 
   return (
-    <div className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
+    <div className={`flex flex-col gap-1.5 ${isUser ? "items-end" : "items-start"}`}>
+      <span className="label px-1 text-[0.62rem]">{isUser ? "You" : "Them"}</span>
       <div
-        className={`max-w-[82%] rounded-3xl px-4 py-3 text-sm leading-6 shadow-sm sm:max-w-[72%] ${
+        className={`max-w-[88%] px-4 py-3 text-[15px] leading-7 sm:max-w-[80%] ${
           isUser
-            ? "rounded-br-md bg-gradient-to-br from-violet to-pulse text-white"
-            : "rounded-bl-md border border-white/10 bg-white/[0.075] text-mist/86"
+            ? "rounded-2xl rounded-br-sm bg-slate text-paper"
+            : "rounded-2xl rounded-bl-sm border border-hairline bg-raised text-ink"
         }`}
       >
         {message.content}
