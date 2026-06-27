@@ -9,3 +9,9 @@ node_modules/
 
 *.log
 tsconfig.tsbuildinfo
+
+# Python AI backend
+__pycache__/
+*.pyc
+.venv/
+venv/

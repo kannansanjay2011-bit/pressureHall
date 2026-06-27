@@ -24,6 +24,55 @@ OPENAI_MODEL=gpt-4o-mini
 
 If `OPENAI_API_KEY` is missing, the app automatically uses high-quality mock persona, chat, and feedback responses so the full UI can still be demoed.
 
+## AI feature
+
+The simulated listener is now powered live by **OpenAI `gpt-5.4-nano`** through a
+small Python backend, so the rehearsal chat is a real, adaptive conversation
+(not a static script). The API key stays server-side — it is never sent to the
+browser.
+
+**What was added**
+
+- `ai_server.py` — a tiny Flask backend exposing `POST /api/reply`. It takes the
+  scenario setup (who, goal, tone, difficulty), the persona, and the
+  conversation so far, and returns the listener's next in-character reply.
+- `openai_helper.py` — thin wrapper over the OpenAI Responses API (`gpt-5.4-nano`).
+- `lib/ai.ts` (`continueConversation`) now calls this backend first via
+  `AI_SERVER_URL`; if the backend is down it falls back to the original
+  behaviour, so the student's app still runs exactly as before.
+
+**Run the AI listener**
+
+1. Create `.env` in the project root (already gitignored):
+
+   ```bash
+   OPENAI_API_KEY=sk-...
+   OPENAI_MODEL=gpt-5.4-nano
+   AI_SERVER_PORT=8000
+   ```
+
+2. Start the Python backend:
+
+   ```bash
+   pip install -r requirements.txt
+   python ai_server.py        # http://localhost:8000
+   ```
+
+3. Start the web app, pointing it at the backend, then chat as usual:
+
+   ```bash
+   AI_SERVER_URL=http://127.0.0.1:8000 OPENAI_MODEL=gpt-5.4-nano npm run dev
+   ```
+
+Quick check without the UI:
+
+```bash
+curl -s http://127.0.0.1:8000/api/reply -H "Content-Type: application/json" \
+  -d '{"setup":{"targetPerson":"my manager","goal":"ask for a deadline extension","context":"","tone":"calm","difficulty":"high"},
+       "persona":{"name":"Priya","role":"Manager","personality":"Sharp, fair","communicationStyle":"Direct"},
+       "messages":[{"id":"1","role":"user","content":"I need to push the launch by two weeks."}]}'
+```
+
 ## Structure
 
 - `app/page.tsx` controls the local session flow.

@@ -6,6 +6,33 @@ type JsonValue = Record<string, unknown>;
 const OPENAI_URL = "https://api.openai.com/v1/chat/completions";
 const MODEL = process.env.OPENAI_MODEL ?? "gpt-4o-mini";
 
+// Python listener backend (ai_server.py). When reachable, the in-character
+// chat replies are produced by gpt-5.4-nano server-side (key stays in Python).
+const AI_SERVER_URL = process.env.AI_SERVER_URL ?? "http://127.0.0.1:8000";
+
+async function callListenerBackend(payload: {
+  setup: RehearsalSetup;
+  persona: Persona;
+  messages: ChatMessage[];
+}): Promise<string | null> {
+  try {
+    const response = await fetch(`${AI_SERVER_URL}/api/reply`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      // Don't let a stalled backend hang the request forever.
+      signal: AbortSignal.timeout(30000)
+    });
+
+    if (!response.ok) return null;
+
+    const data = (await response.json()) as { message?: string };
+    return data.message?.trim() ? data.message : null;
+  } catch {
+    return null;
+  }
+}
+
 function extractJson<T>(text: string, fallback: T): T {
   try {
     return JSON.parse(text) as T;
@@ -95,6 +122,12 @@ export async function continueConversation(payload: {
   messages: ChatMessage[];
 }): Promise<{ message: string; mockMode: boolean }> {
   const fallback = buildMockReply(payload.messages, payload.setup);
+
+  // Prefer the gpt-5.4-nano listener backend (ai_server.py) when it is up.
+  const backendReply = await callListenerBackend(payload);
+  if (backendReply) {
+    return { message: backendReply, mockMode: false };
+  }
 
   if (!process.env.OPENAI_API_KEY) {
     return { message: fallback, mockMode: true };
